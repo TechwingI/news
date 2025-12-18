@@ -1,0 +1,276 @@
+/* You can add global styles to this file, and also import other style files */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+
+:where([class^="ri-"])::before {
+  content: "\f3c2";
+}
+
+body {
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+.snow {
+  position: fixed;
+  top: -10px;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.snowflake {
+  position: absolute;
+  color: white;
+  user-select: none;
+  pointer-events: none;
+  font-size: 1rem;
+  animation: fall linear infinite;
+}
+
+@keyframes fall {
+  0% {
+    transform: translateY(-100vh) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(100vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+.santa-sleigh {
+  position: fixed;
+  top: 15%;
+  right: -300px;
+  z-index: 2;
+  animation: santaSleighFly 25s linear infinite;
+  display: flex;
+  align-items: center;
+}
+
+.reindeer {
+  font-size: 2rem;
+  margin-right: 10px;
+  animation: reindeerBounce 1s ease-in-out infinite alternate;
+}
+
+.santa {
+  font-size: 3rem;
+  animation: santaBounce 1.2s ease-in-out infinite alternate;
+}
+
+@keyframes santaSleighFly {
+  0% { right: -300px; top: 15%; }
+  25% { right: 75%; top: 10%; }
+  50% { right: 50%; top: 20%; }
+  75% { right: 25%; top: 8%; }
+  100% { right: 120%; top: 18%; }
+}
+
+@keyframes reindeerBounce {
+  0% { transform: translateY(0px) rotate(5deg); }
+  100% { transform: translateY(-8px) rotate(-5deg); }
+}
+
+@keyframes santaBounce {
+  0% { transform: translateY(-5px) scale(1); }
+  100% { transform: translateY(5px) scale(1.05); }
+}
+
+.mountain {
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+  height: 220px;
+  background: linear-gradient(45deg, #1e3a8a 0%, #3b82f6 40%, #60a5fa 70%, #ffffff 100%);
+  clip-path: polygon(0 100%, 15% 50%, 25% 70%, 35% 30%, 45% 60%, 55% 25%, 65% 55%, 75% 35%, 85% 65%, 100% 45%, 100% 100%);
+  z-index: 0;
+  animation: mountainGlow 8s ease-in-out infinite;
+}
+
+@keyframes mountainGlow {
+  0%, 100% { filter: brightness(1) hue-rotate(0deg); }
+  50% { filter: brightness(1.2) hue-rotate(10deg); }
+}
+
+.glacier {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 120px;
+  background: linear-gradient(90deg, rgba(219, 234, 254, 0.9) 0%, rgba(147, 197, 253, 0.7) 50%, rgba(186, 230, 253, 0.8) 100%);
+  z-index: 0;
+  animation: glacierMove 18s ease-in-out infinite;
+  box-shadow: 0 -10px 30px rgba(59, 130, 246, 0.3);
+}
+
+@keyframes glacierMove {
+  0%, 100% { transform: translateX(0) scaleX(1); filter: brightness(1); }
+  33% { transform: translateX(15px) scaleX(1.02); filter: brightness(1.1); }
+  66% { transform: translateX(-10px) scaleX(0.98); filter: brightness(1.05); }
+}
+
+.christmas-tree {
+  position: fixed;
+  bottom: 80px;
+  z-index: 1;
+  animation: treeSwaying 4s ease-in-out infinite;
+}
+
+.tree-1 { left: 10%; font-size: 4rem; animation-delay: 0s; }
+.tree-2 { right: 15%; font-size: 3.5rem; animation-delay: -1.5s; }
+.tree-3 { left: 70%; font-size: 3rem; animation-delay: -3s; }
+
+@keyframes treeSwaying {
+  0%, 100% { transform: rotate(0deg) scale(1); }
+  25% { transform: rotate(2deg) scale(1.02); }
+  50% { transform: rotate(0deg) scale(1); }
+  75% { transform: rotate(-2deg) scale(0.98); }
+}
+
+.glacier-event-text {
+  position: fixed;
+  top: 50px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 3;
+  color: white;
+  font-size: 1.5rem;
+  font-weight: bold;
+  text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+  animation: eventTextGlow 3s ease-in-out infinite;
+}
+
+@keyframes eventTextGlow {
+  0%, 100% {
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.5), 0 0 10px rgba(59, 130, 246, 0.3);
+    transform: translateX(-50%) scale(1);
+  }
+  50% {
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.5), 0 0 20px rgba(59, 130, 246, 0.6), 0 0 30px rgba(147, 197, 253, 0.4);
+    transform: translateX(-50%) scale(1.05);
+  }
+}
+
+.christmas-bg {
+  background: linear-gradient(135deg, #0ea5e9 0%, #38bdf8 50%, #e0f2fe 100%);
+  min-height: 100vh;
+  position: relative;
+}
+
+.dark-theme {
+  background: linear-gradient(135deg, #1e293b 0%, #334155 50%, #475569 100%);
+}
+
+.form-container {
+  backdrop-filter: blur(10px);
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.dark-theme .form-container {
+  background: rgba(30, 41, 59, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.question-card {
+  background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+  border: 1px solid #475569;
+  color: white;
+}
+
+.question-card h3 {
+  color: #e2e8f0;
+}
+
+.question-card label {
+  color: #cbd5e1;
+}
+
+.question-card input[type="radio"] {
+  accent-color: #0ea5e9;
+}
+
+.question-navigation {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 2rem;
+  padding-top: 1rem;
+  border-top: 1px solid #e5e7eb;
+}
+
+.question-counter {
+  font-size: 0.875rem;
+  color: #6b7280;
+  font-weight: 500;
+}
+
+.coding-test-case {
+  background: #1a1a1a;
+  border: 1px solid #374151;
+  border-radius: 8px;
+  padding: 1rem;
+  margin: 0.5rem 0;
+}
+
+.test-case-header {
+  color: #10b981;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.test-case-content {
+  color: #d1d5db;
+  font-family: monospace;
+}
+
+.custom-select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='m6 8 4 4 4-4'/%3e%3c/svg%3e");
+  background-position: right 0.5rem center;
+  background-repeat: no-repeat;
+  background-size: 1.5em 1.5em;
+  padding-right: 2.5rem;
+}
+
+.compiler-container {
+  font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+}
+
+.code-editor {
+  background: #1e1e1e;
+  color: #d4d4d4;
+  border: none;
+  outline: none;
+  resize: none;
+  font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+}
+
+.results-card {
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.9), rgba(240, 249, 255, 0.8));
+  backdrop-filter: blur(15px);
+}
+
+.dark-theme .results-card {
+  background: linear-gradient(145deg, rgba(30, 41, 59, 0.9), rgba(51, 65, 85, 0.8));
+}
+
+.progress-bar {
+  background: linear-gradient(90deg, #0ea5e9, #38bdf8);
+  transition: width 0.5s ease;
+}
+
+.fade-in {
+  animation: fadeIn 0.5s ease-in;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}

@@ -1,0 +1,37 @@
+<div class="max-w-6xl mx-auto">
+  <div class="form-container rounded-2xl p-8 shadow-2xl fade-in">
+    <div class="flex justify-between items-center mb-8">
+      <h1 class="text-3xl font-bold text-primary">🎄 Christmas Exam Portal</h1>
+      <div class="text-right">
+        <div class="text-sm text-gray-600 dark:text-gray-300">Welcome, {{ username }}</div>
+        <app-timer></app-timer>
+      </div>
+    </div>
+    <div class="grid grid-cols-1 lg:grid-cols-4 gap-6 mb-8">
+      <button (click)="switchSection('aptitude')" class="tab-btn bg-primary text-white py-3 px-6 rounded-lg font-medium whitespace-nowrap !rounded-button">
+        Aptitude Questions
+      </button>
+      <button (click)="switchSection('verbal')" class="tab-btn bg-gray-200 text-gray-700 py-3 px-6 rounded-lg font-medium whitespace-nowrap !rounded-button">
+        Verbal Questions
+      </button>
+      <button (click)="switchSection('technical')" class="tab-btn bg-gray-200 text-gray-700 py-3 px-6 rounded-lg font-medium whitespace-nowrap !rounded-button">
+        Technical Questions
+      </button>
+      <button (click)="switchSection('coding')" class="tab-btn bg-gray-200 text-gray-700 py-3 px-6 rounded-lg font-medium whitespace-nowrap !rounded-button">
+        Coding Questions
+      </button>
+    </div>
+    <div *ngIf="currentSection === 'aptitude'">
+      <app-aptitude-questions [questions]="aptitudeQuestions"></app-aptitude-questions>
+    </div>
+    <div *ngIf="currentSection === 'verbal'">
+      <app-verbal-questions [questions]="verbalQuestions"></app-verbal-questions>
+    </div>
+    <div *ngIf="currentSection === 'technical'">
+      <app-technical-questions [questions]="technicalQuestions"></app-technical-questions>
+    </div>
+    <div *ngIf="currentSection === 'coding'">
+      <app-coding-questions [questions]="codingQuestions"></app-coding-questions>
+    </div>
+  </div>
+</div>

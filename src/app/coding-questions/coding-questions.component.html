@@ -1,0 +1,49 @@
+<h2 class="text-2xl font-bold mb-6 text-gray-800 dark:text-white">Coding Questions</h2>
+<div *ngFor="let question of questions; let i = index">
+  <div *ngIf="i === currentQuestionIndex" class="coding-question question-card p-6 rounded-lg shadow">
+    <h3 class="font-semibold mb-4">{{ i + 1 }}. {{ question.text }}</h3>
+    <p class="text-gray-300 mb-4">
+      {{ question.description }}
+    </p>
+    <div class="space-y-4 mb-4">
+      <div *ngFor="let testCase of question.testCases; let j = index" class="coding-test-case">
+        <div class="test-case-header">Test Case {{ j + 1 }}:</div>
+        <div class="test-case-content">
+          <pre>{{ testCase.input }}</pre>
+          <pre>Expected Output: {{ testCase.output }}</pre>
+        </div>
+      </div>
+    </div>
+    <div class="compiler-container">
+      <div class="flex justify-between items-center mb-4">
+        <select class="px-3 py-2 border rounded-lg text-sm bg-gray-800 text-white">
+          <option value="javascript">JavaScript</option>
+          <option value="python">Python</option>
+          <option value="java">Java</option>
+        </select>
+        <button class="bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700 whitespace-nowrap !rounded-button">
+          <div class="w-4 h-4 flex items-center justify-center mr-2 inline-block">
+            <i class="ri-play-line"></i>
+          </div>
+          Run & Test
+        </button>
+      </div>
+      <textarea class="code-editor w-full h-48 p-4 rounded-lg text-sm" placeholder="// Write your code here..."></textarea>
+      <div class="mt-4">
+        <h4 class="font-medium mb-2 text-white">Test Results:</h4>
+        <div class="bg-gray-900 text-green-400 p-4 rounded-lg min-h-20 font-mono text-sm"></div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="question-navigation">
+  <button (click)="prevQuestion()" [disabled]="currentQuestionIndex === 0" class="bg-gray-500 text-white py-2 px-4 rounded-lg hover:bg-gray-600 !rounded-button whitespace-nowrap">
+    Previous
+  </button>
+  <div class="question-counter">
+    <span>{{ currentQuestionIndex + 1 }}</span> of <span>{{ questions.length }}</span>
+  </div>
+  <button (click)="nextQuestion()" [disabled]="currentQuestionIndex === questions.length - 1" class="bg-primary text-white py-2 px-4 rounded-lg hover:bg-blue-600 !rounded-button whitespace-nowrap">
+    Next Question
+  </button>
+</div>

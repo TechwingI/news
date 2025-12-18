@@ -1,0 +1,23 @@
+<h2 class="text-2xl font-bold mb-6 text-gray-800 dark:text-white">Technical Questions</h2>
+<div *ngFor="let question of questions; let i = index">
+  <div *ngIf="i === currentQuestionIndex" class="question-card p-6 rounded-lg shadow">
+    <h3 class="font-semibold mb-4">{{ i + 1 }}. {{ question.text }}</h3>
+    <div class="space-y-3">
+      <label *ngFor="let option of question.options; let j = index" class="flex items-center cursor-pointer">
+        <input type="radio" [name]="'tech' + i" [value]="option" class="mr-3">
+        <span>{{ option }}</span>
+      </label>
+    </div>
+  </div>
+</div>
+<div class="question-navigation">
+  <button (click)="prevQuestion()" [disabled]="currentQuestionIndex === 0" class="bg-gray-500 text-white py-2 px-4 rounded-lg hover:bg-gray-600 !rounded-button whitespace-nowrap">
+    Previous
+  </button>
+  <div class="question-counter">
+    <span>{{ currentQuestionIndex + 1 }}</span> of <span>{{ questions.length }}</span>
+  </div>
+  <button (click)="nextQuestion()" [disabled]="currentQuestionIndex === questions.length - 1" class="bg-primary text-white py-2 px-4 rounded-lg hover:bg-blue-600 !rounded-button whitespace-nowrap">
+    Next Question
+  </button>
+</div>
