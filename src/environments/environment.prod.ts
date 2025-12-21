@@ -1,22 +1,8 @@
-// src/environments/environment.ts
-export interface Environment {
-  production: boolean;
-  firebaseConfig: {
-    apiKey: string;
-    authDomain: string;
-    projectId: string;
-    storageBucket: string;
-    messagingSenderId: string;
-    appId: string;
-    measurementId: string;
-  };
-}
-
-export const environment: Environment = {
-  production: false,
+export const environment = {
+  production: true,
   firebaseConfig: {
     apiKey: "AIzaSyDRaIQi-Bv3SPNKl3s36YuJDAv5nC_tLrE",
-    authDomain: "glacier-exam-portal.firebaseapp.com",
+    authDomain: "glacier-exam-portal.firebasestorage.app",
     projectId: "glacier-exam-portal",
     storageBucket: "glacier-exam-portal.firebasestorage.app",
     messagingSenderId: "924823775258",

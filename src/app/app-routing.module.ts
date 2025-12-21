@@ -1,17 +1,32 @@
+// src/app/app-routing.module.ts
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
-import { RegistrationComponent } from './registration/registration.component';
-import { ExamComponent } from './exam/exam.component';
-import { ResultsComponent } from './results/results.component';
-
-
+import { PreloaderComponent } from './components/preloader/preloader.component';
+import { RegistrationComponent } from './components/registration/registration.component';
+import { ExamDashboardComponent } from './components/exam-dashboard/exam-dashboard.component';
+import { ResultsPageComponent } from './components/results-page/results-page.component';
+import { SimpleCodingEnvComponent } from './components/simple-coding-env/simple-coding-env.component';
+import { CompilerDemoComponent } from './components/compiler-demo/compiler-demo.component';
+import { AuthGuard } from './guards/auth.guard';
+import { TabSwitchGuard } from './guards/tab-switch.guard';
 
 const routes: Routes = [
-  { path: '', redirectTo: '/register', pathMatch: 'full' },
-  { path: 'register', component: RegistrationComponent },
-  { path: 'exam', component: ExamComponent },
-  { path: 'results', component: ResultsComponent }
-
+  { path: '', component: PreloaderComponent },
+  { path: 'demo', component: CompilerDemoComponent },
+  { path: 'compiler', component: SimpleCodingEnvComponent },
+  { path: 'registration', component: RegistrationComponent },
+  { 
+    path: 'exam', 
+    component: ExamDashboardComponent,
+    canActivate: [AuthGuard],
+    canDeactivate: [TabSwitchGuard]
+  },
+  { 
+    path: 'results', 
+    component: ResultsPageComponent,
+    canActivate: [AuthGuard]
+  },
+  { path: '**', redirectTo: '' }
 ];
 
 @NgModule({
